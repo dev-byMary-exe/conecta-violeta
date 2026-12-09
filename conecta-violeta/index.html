@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#54246f">
+  <meta name="description" content="Conecta Violeta: orientación, prevención y recursos de apoyo frente a la violencia digital en Bolivia.">
+  <title>Conecta Violeta · Tu espacio de orientación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sprite de iconos propios; sin librerías de iconos externas. -->
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4.3-1.1L3 21l1.5-5a8.5 8.5 0 1 1 16.5-4.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-linecap="round" stroke-width="3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-3-9-2v15c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2Z"/><path d="M12 6v15"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.7a5.5 5.5 0 0 0-7.8 0L12 6.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M17 5a3 3 0 0 1 0 6M18 15a6 6 0 0 1 4 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 5-3.5 8.5-9 10-5.5-1.5-9-5-9-10V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9ZM10 21h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M13 4h7v16h-7M3 12h13m-5-5 5 5-5 5M3 4h7M3 20h7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.4 3.4 2.3 17.7a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3L13.6 3.4a1.8 1.8 0 0 0-3.2 0Z"/><path d="M12 9v5m0 3h.01"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-3 3-4.5 6-4.5 10S9 19 12 22M12 2c3 3 4.5 6 4.5 10S15 19 12 22"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 10c-5-11-11-6-5-1-11-4-11 4 0 3-9 7-3 11 3 3 1 12 9 8 4-3 9 8 15 3 3-3 11-2 11-10 1-7-11 2-5-9-11-5-3 7Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <div class="mobile-shade" id="mobileShade"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Menú principal">
+    <button class="brand" data-page="inicio" aria-label="Conecta Violeta, ir al inicio">
+      <span class="brand-butterfly" aria-hidden="true">✿</span>
+      <span>Conecta<br><strong>Violeta</strong></span>
+    </button>
+    <div class="brand-rule"></div>
+    <p class="nav-caption" data-i18n="nav_caption">TU ESPACIO</p>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <button data-page="inicio" class="nav-link selected"><svg class="icon"><use href="#i-home"/></svg><span data-i18n="nav_inicio">Inicio</span></button>
+      <button data-page="chat" class="nav-link"><svg class="icon"><use href="#i-chat"/></svg><span data-i18n="nav_chat">Chat de orientación</span></button>
+      <button data-page="directorio" class="nav-link"><svg class="icon"><use href="#i-map"/></svg><span data-i18n="nav_directorio">Directorio de apoyo</span></button>
+      <button data-page="categorias" class="nav-link"><svg class="icon"><use href="#i-grid"/></svg><span data-i18n="nav_categorias">Tipos de violencia</span></button>
+      <button data-page="recursos" class="nav-link"><svg class="icon"><use href="#i-book"/></svg><span data-i18n="nav_recursos">Recursos</span></button>
+      <button data-page="alertas" class="nav-link"><svg class="icon"><use href="#i-bell"/></svg><span data-i18n="nav_alertas">Alertas digitales</span></button>
+      <button data-page="recomendaciones" class="nav-link"><svg class="icon"><use href="#i-shield"/></svg><span data-i18n="nav_recomendaciones">Recomendaciones</span></button>
+      <button data-page="comunidad" class="nav-link"><svg class="icon"><use href="#i-users"/></svg><span data-i18n="nav_comunidad">Comunidad</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="aguayo" aria-hidden="true"></div>
+      <span class="sidebar-privacy"><svg class="icon"><use href="#i-lock"/></svg><span data-i18n="privacy_title">Privacidad y seguridad</span></span>
+      <button class="exit-side" id="quickExitSide" title="Salir de la página no borra el historial del navegador"><svg class="icon"><use href="#i-exit"/></svg><span data-i18n="quick_exit">Salida rápida</span></button>
+      <span class="sidebar-loc">🇧🇴 Santa Cruz · Bolivia</span>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left"><button id="mobileMenu" class="mobile-menu" aria-label="Abrir menú"><svg class="icon"><use href="#i-menu"/></svg></button><div class="crumb"><span class="crumb-flower">✿</span><span>Conecta Violeta</span><span class="crumb-separator">/</span><strong id="breadcrumbTitle">Inicio</strong></div></div>
+      <div class="topbar-right">
+        <span class="demo-chip"><span class="demo-dot"></span><span data-i18n="demo_chip">Vista previa</span></span>
+        <label class="language-picker"><svg class="icon"><use href="#i-globe"/></svg><select id="languageSelect" aria-label="Seleccionar idioma"><option value="es">Español</option><option value="qu">Quechua</option></select></label>
+        <button id="quickExitTop" title="Salir de la página no borra el historial del navegador" class="quick-exit"><svg class="icon"><use href="#i-exit"/></svg><span data-i18n="quick_exit">Salida rápida</span></button>
+      </div>
+    </header>
+    <div class="lang-notice" id="langNotice" hidden>Quechua: traducciones preliminares de interfaz. Deben revisarse con hablantes antes de ofrecer orientación sensible.</div>
+    <main id="mainContent">
+      <!-- INICIO -->
+      <section class="page active" id="page-inicio" aria-labelledby="homeHeading">
+        <div class="home-hero">
+          <div class="hero-glow"></div>
+          <div class="hero-inner">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="hero_kicker">CONECTA VIOLETA · BOLIVIA</span></p>
+            <h1 id="homeHeading" data-i18n="hero_title">Tu espacio <em>seguro</em><br>de orientación digital.</h1>
+            <p class="hero-lead" data-i18n="hero_sub">Información, prevención y apoyo para mujeres de toda Bolivia. Diferentes historias, una misma red de acompañamiento.</p>
+            <div class="hero-actions"><button class="primary-btn" data-page="chat"><svg class="icon"><use href="#i-chat"/></svg><span data-i18n="start_chat">Iniciar orientación</span><svg class="icon tiny"><use href="#i-arrow"/></svg></button><button class="outline-btn" data-page="directorio"><span data-i18n="view_directory">Explorar el directorio</span></button></div>
+            <div class="hero-values"><span>✦ <span data-i18n="value_private">Privacidad primero</span></span><span>✦ <span data-i18n="value_inclusive">Inclusivo y cercano</span></span></div>
+          </div>
+        </div>
+        <div class="section-heading home-heading"><div><p class="eyebrow small" data-i18n="tool_kicker">HERRAMIENTAS</p><h2 data-i18n="explore_title">Explora tu espacio <span class="accent-flower">✿</span></h2><p data-i18n="explore_desc">Un lugar para informarte, aprender y encontrar apoyo a tu ritmo.</p></div><span class="decor-butterfly" aria-hidden="true">✿</span></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-page="chat"><span class="feature-icon"><svg class="icon"><use href="#i-chat"/></svg></span><span class="feature-copy"><strong data-i18n="feature_chat">Chat con IA</strong><small data-i18n="feature_chat_desc">Orientación para tus dudas.</small></span><span class="feature-arr">→</span></button>
+          <button class="feature-card" data-page="directorio"><span class="feature-icon"><svg class="icon"><use href="#i-map"/></svg></span><span class="feature-copy"><strong data-i18n="feature_map">Directorio de apoyo</strong><small data-i18n="feature_map_desc">Instituciones de apoyo en Bolivia.</small></span><span class="feature-arr">→</span></button>
+          <button class="feature-card" data-page="categorias"><span class="feature-icon"><svg class="icon"><use href="#i-grid"/></svg></span><span class="feature-copy"><strong data-i18n="feature_types">Tipos de violencia</strong><small data-i18n="feature_types_desc">Identifica señales de riesgo.</small></span><span class="feature-arr">→</span></button>
+          <button class="feature-card" data-page="recursos"><span class="feature-icon"><svg class="icon"><use href="#i-book"/></svg></span><span class="feature-copy"><strong data-i18n="feature_resources">Recursos</strong><small data-i18n="feature_resources_desc">Guías y consejos de prevención.</small></span><span class="feature-arr">→</span></button>
+        </div>
+        <div class="community-banner"><div class="community-banner-photo"><img src="assets/comunidad.webp" alt="Ilustración de cinco mujeres diversas sonriendo juntas" loading="lazy"></div><div class="community-banner-copy"><p class="eyebrow small" data-i18n="community_kicker">JUNTAS SOMOS MÁS FUERTES</p><h2 data-i18n="community_banner_title">Diversas, fuertes y <em>conectadas.</em></h2><p data-i18n="community_banner_desc">Una plataforma pensada para mujeres de diferentes culturas, edades y realidades.</p><button class="text-link" data-page="comunidad"><span data-i18n="community_cta">Conoce nuestro propósito</span> <span>↗</span></button></div><span class="banner-flower" aria-hidden="true">✿</span></div>
+        <div class="mini-info-grid"><div><span>✧</span><strong data-i18n="mini_one_title">Un espacio sin juicios</strong><p data-i18n="mini_one">Información respetuosa y cercana.</p></div><div><span>♧</span><strong data-i18n="mini_two_title">Tu seguridad importa</strong><p data-i18n="mini_two">Opciones para cuidar tu privacidad.</p></div><div><span>❀</span><strong data-i18n="mini_three_title">Con identidad boliviana</strong><p data-i18n="mini_three">Diversidad, respeto y pertenencia.</p></div></div>
+      </section>
+      <!-- CHAT: demo únicamente, sin envío al backend -->
+      <section class="page" id="page-chat" aria-labelledby="chatHeading">
+        <div class="page-heading"><div class="page-heading-icon"><svg class="icon"><use href="#i-chat"/></svg></div><div><p class="eyebrow small" data-i18n="orientation_kicker">ORIENTACIÓN DIGITAL</p><h1 id="chatHeading" data-i18n="chat_title">Chat de orientación</h1><p data-i18n="chat_sub">Un espacio de escucha, información y acompañamiento.</p></div><span class="heading-flower">✿</span></div>
+        <div class="chat-layout"><div class="chat-window"><div class="chat-toolbar"><span class="assistant-avatar">✿</span><div><strong>Asistente Violeta</strong><small data-i18n="chat_demo_status">Vista previa · sin conexión con n8n</small></div><button class="subtle-btn" id="clearChat" data-i18n="clear_chat">Limpiar chat</button></div><div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-bubble assistant"><span class="mini-avatar">✿</span><div class="bubble-text" data-i18n="chat_greeting">¡Hola! 💜 Soy Violeta. Esta es una demostración visual del chat; todavía no estoy conectada a la inteligencia artificial.</div></div></div><div class="chat-suggestions"><button data-demo-prompt="help" data-i18n="chat_prompt1">¿Dónde encuentro apoyo?</button><button data-demo-prompt="security" data-i18n="chat_prompt2">Quiero cuidar mis cuentas</button><button data-demo-prompt="types" data-i18n="chat_prompt3">Tipos de violencia digital</button></div><form class="chat-compose" id="chatForm"><label class="sr-only" for="chatInput">Tu mensaje</label>
+<textarea
+   id="chatInput"
+  rows="1"
+  maxlength="1000"
+  autocomplete="off"
+  placeholder="Escribe tu mensaje aquí..."
+  aria-label="Escribir mensaje para Violeta"></textarea>
+ <button type="submit" class="send-btn" aria-label="Enviar mensaje"><svg class="icon"><use href="#i-send"/></svg></button></form></div><aside class="chat-side-card"><div class="orb-glow">✦</div><svg class="icon side-shield"><use href="#i-shield"/></svg><h3 data-i18n="chat_side_title">Tu tranquilidad importa</h3><p data-i18n="chat_side_desc">En esta vista previa, los mensajes no se envían a n8n ni se guardan en Supabase. Evita escribir información privada por ahora.</p><button class="secondary-btn" data-page="directorio"><svg class="icon"><use href="#i-map"/></svg><span data-i18n="chat_side_btn">Ver instituciones de apoyo</span></button></aside></div>
+      </section>
+      <!-- DIRECTORIO: fichas con enlaces a Google Maps; no mapa incrustado -->
+      <section class="page" id="page-directorio" aria-labelledby="directoryHeading"><div class="page-heading"><div class="page-heading-icon"><svg class="icon"><use href="#i-map"/></svg></div><div><p class="eyebrow small" data-i18n="national_kicker">RED DE APOYO EN BOLIVIA</p><h1 id="directoryHeading" data-i18n="directory_title">Directorio de apoyo</h1><p data-i18n="directory_sub">Explora instituciones de apoyo por departamento, ciudad y servicio.</p></div><span class="heading-flower">✿</span></div><div class="disclaimer" id="directoryNotice"><svg class="icon"><use href="#i-alert"/></svg><span data-i18n="directory_demo_notice">Vista previa con registros exportados, todavía sin conexión en vivo a Supabase. El directorio muestra instituciones y fuentes documentales. Cada ficha incluye un enlace para buscar su dirección en Google Maps. Confirma los datos antes de acudir.</span></div><div class="directory-panel"><div class="directory-filters"><label for="searchOrg" data-i18n="search_label">Buscar institución</label><div class="search-input"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="searchOrg" placeholder="Nombre, ciudad o servicio..."></div><div class="filter-inline"><div><label for="departmentFilter" data-i18n="department">Departamento</label><select id="departmentFilter"><option value="">Todos</option></select></div><div><label for="serviceFilter" data-i18n="service">Servicio</label><select id="serviceFilter"><option value="" data-i18n="all_services">Todos los servicios</option><option value="juridica">Asistencia jurídica</option><option value="psicologica">Atención psicológica</option><option value="defensorial">Orientación defensorial</option><option value="social">Atención social</option></select></div></div><div class="filter-actions"><button class="secondary-btn" id="resetFilters" data-i18n="reset">Limpiar filtros</button><span id="resultCount" aria-live="polite"></span></div></div><div class="directory-content"><div class="org-list" id="orgList"></div></div></div></section>
+      <!-- CATEGORÍAS -->
+      <section class="page" id="page-categorias" aria-labelledby="categoriesHeading"><div class="page-heading"><div class="page-heading-icon"><svg class="icon"><use href="#i-grid"/></svg></div><div><p class="eyebrow small" data-i18n="learn_kicker">CONOCE TUS DERECHOS</p><h1 id="categoriesHeading" data-i18n="categories_title">Tipos de violencia digital</h1><p data-i18n="categories_sub">Identifica distintas formas de violencia y reconoce sus señales.</p></div><span class="heading-flower">✿</span></div><div class="category-intro"><strong data-i18n="category_intro_title">Identificar también es protegerse.</strong><p data-i18n="category_intro_text">Cada situación merece escucha y orientación sin juicios. Selecciona una tarjeta para conocer una explicación básica.</p></div><div class="category-grid" id="categoryGrid"></div></section>
+      <!-- RECURSOS -->
+      <section class="page" id="page-recursos" aria-labelledby="resourcesHeading"><div class="page-heading"><div class="page-heading-icon"><svg class="icon"><use href="#i-book"/></svg></div><div><p class="eyebrow small" data-i18n="learning_kicker">APRENDIZAJE Y PREVENCIÓN</p><h1 id="resourcesHeading" data-i18n="resources_title">Recursos para tu seguridad</h1><p data-i18n="resources_sub">Guías prácticas, consejos y herramientas que puedes explorar.</p></div><span class="heading-flower">✿</span></div><div class="resource-grid" id="resourcesGrid"></div></section>
+      <!-- ALERTAS -->
+      <section class="page" id="page-alertas" aria-labelledby="alertsHeading"><div class="page-heading"><div class="page-heading-icon"><svg class="icon"><use href="#i-bell"/></svg></div><div><p class="eyebrow small" data-i18n="prevent_kicker">CUIDA TU VIDA DIGITAL</p><h1 id="alertsHeading" data-i18n="alerts_title">Alertas digitales</h1><p data-i18n="alerts_sub">Ejemplos educativos de riesgos frecuentes y señales de alerta.</p></div><span class="heading-flower">✿</span></div><div class="disclaimer"><svg class="icon"><use href="#i-alert"/></svg><span data-i18n="alert_demo_notice">Estos son ejemplos educativos, no alertas oficiales en tiempo real. Después conectaremos fuentes y un proceso de revisión.</span></div><div class="alert-list" id="alertsList"></div></section>
+      <!-- RECOMENDACIONES -->
+      <section class="page" id="page-recomendaciones" aria-labelledby="safetyHeading"><div class="page-heading"><div class="page-heading-icon"><svg class="icon"><use href="#i-shield"/></svg></div><div><p class="eyebrow small" data-i18n="safety_kicker">PRIVACIDAD Y AUTOCUIDADO</p><h1 id="safetyHeading" data-i18n="safety_title">Recomendaciones de seguridad</h1><p data-i18n="safety_sub">Acciones sencillas para reducir riesgos y proteger tu información.</p></div><span class="heading-flower">✿</span></div><div class="tips-grid" id="tipsGrid"></div><div class="safety-note"><svg class="icon"><use href="#i-heart"/></svg><div><strong data-i18n="safety_note_title">Tu seguridad es lo primero.</strong><p data-i18n="safety_note_desc">Si estás en peligro inmediato, busca ayuda de los servicios de emergencia locales. La plataforma no sustituye la atención profesional ni los servicios de emergencia.</p></div></div></section>
+      <!-- COMUNIDAD -->
+      <section class="page" id="page-comunidad" aria-labelledby="communityHeading"><div class="page-heading"><div class="page-heading-icon"><svg class="icon"><use href="#i-users"/></svg></div><div><p class="eyebrow small" data-i18n="together_kicker">DIVERSIDAD E INCLUSIÓN</p><h1 id="communityHeading" data-i18n="community_title">Diferentes voces, una misma red</h1><p data-i18n="community_sub">Conecta Violeta busca ser un espacio donde todas las mujeres se sientan representadas.</p></div><span class="heading-flower">✿</span></div><div class="community-feature"><img src="assets/comunidad.webp" alt="Ilustración de mujeres de diferentes edades y orígenes sonriendo juntas"><div class="community-quote"><span>❝</span><h2 data-i18n="community_quote">La diversidad nos conecta. El respeto nos hace más fuertes.</h2><p data-i18n="community_quote_sub">Bolivia es un país de muchas historias, lenguas y culturas. Nuestro diseño celebra esa diversidad sin reducirla a una sola identidad.</p></div></div><div class="community-values"><div><span>✿</span><h3 data-i18n="cvalue1">Diversidad</h3><p data-i18n="cvalue1_desc">Distintas culturas, edades y experiencias.</p></div><div><span>♡</span><h3 data-i18n="cvalue2">Respeto</h3><p data-i18n="cvalue2_desc">Información sin juicios ni estereotipos.</p></div><div><span>✧</span><h3 data-i18n="cvalue3">Accesibilidad</h3><p data-i18n="cvalue3_desc">Español y una versión de quechua en desarrollo.</p></div></div>
+        <div class="community-directory" aria-labelledby="communityDirectoryTitle">
+          <div class="community-list-heading">
+            <div><p class="eyebrow small" data-i18n="community_network_kicker">REDES Y COLECTIVAS DE BOLIVIA</p><h2 id="communityDirectoryTitle" data-i18n="community_network_title">Encuentra comunidades y síguelas</h2><p data-i18n="community_network_desc">Explora organizaciones de diferentes departamentos y visita sus canales públicos.</p></div>
+            <a class="outline-btn source-pdf" href="https://www.coordinadoradelamujer.org.bo/web/files/DIRECTORIO_DIGITAL.pdf" target="_blank" rel="noopener noreferrer">📕 <span data-i18n="community_pdf">Ver directorio nacional (PDF)</span> ↗</a>
+          </div>
+          <div class="disclaimer network-disclaimer"><svg class="icon"><use href="#i-alert"/></svg><span data-i18n="community_old_source">Los enlaces proceden de directorios institucionales públicos, principalmente de 2022 y 2023. No podemos confirmar su actividad actual ni garantizar que todas las redes brinden atención directa; revisa sus perfiles antes de escribirles.</span></div>
+          <div class="community-filters">
+            <label for="communitySearch" data-i18n="community_search">Buscar comunidad</label>
+            <div class="search-input"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="communitySearch" placeholder="Nombre, departamento o actividad..."></div>
+            <label for="communityDepartment" data-i18n="department">Departamento</label>
+            <select id="communityDepartment" aria-label="Departamento de la comunidad"><option value="">Todos los departamentos</option></select>
+          </div>
+          <div class="community-network-grid" id="communityNetworkGrid"></div>
+          <p class="community-count" id="communityCount" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+    <footer><div><strong>✿ Conecta Violeta</strong><span data-i18n="footer_left"> · Hecho para acompañar con respeto.</span></div><div data-i18n="footer_right">Interfaz demostrativa · Bolivia · Sin conexión al backend todavía</div></footer>
+  </div>
+  <dialog class="detail-modal" id="detailModal" aria-labelledby="modalTitle"><div class="modal-header"><span class="modal-symbol">✿</span><h2 id="modalTitle">Detalle</h2><button class="modal-close" id="modalClose" aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button></div><div id="modalBody"></div><div class="modal-actions"><button class="secondary-btn" id="modalDone" data-i18n="close">Cerrar</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
