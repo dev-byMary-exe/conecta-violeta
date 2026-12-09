@@ -710,7 +710,101 @@ function renderDirectorio(){
  }
  
 }
-function appendChat(texto,role){const div=document.createElement('div');div.className='chat-bubble '+role;const bubble=document.createElement('div');bubble.className='bubble-text';bubble.textContent=texto;if(role!=='user'){const av=document.createElement('span');av.className='mini-avatar';av.textContent='✿';div.appendChild(av)}div.appendChild(bubble);$('chatMessages').appendChild(div);$('chatMessages').scrollTop=$('chatMessages').scrollHeight}
+function insertarTextoConEnlaces(contenedor, texto) {
+  const contenido = String(texto ?? '');
+  const patron = /https?:\/\/[^\s<>"']+/gi;
+  let cursor = 0;
+  let coincidencia;
+
+  while ((coincidencia = patron.exec(contenido)) !== null) {
+    const inicio = coincidencia.index;
+    const urlOriginal = coincidencia[0];
+    let url = urlOriginal;
+    let puntuacionFinal = '';
+
+    // La puntuación que sigue a una URL no debe formar parte del enlace.
+    while (/[.,!?;:]$/.test(url)) {
+      puntuacionFinal = url.slice(-1) + puntuacionFinal;
+      url = url.slice(0, -1);
+    }
+
+    // Conserva paréntesis/corchetes de cierre cuando no pertenecen a la URL.
+    for (const [cierre, apertura] of [[')', '('], [']', '['], ['}', '{']]) {
+      while (
+        url.endsWith(cierre) &&
+        (url.split(cierre).length - 1) > (url.split(apertura).length - 1)
+      ) {
+        puntuacionFinal = cierre + puntuacionFinal;
+        url = url.slice(0, -1);
+      }
+    }
+
+    contenedor.appendChild(
+      document.createTextNode(contenido.slice(cursor, inicio))
+    );
+
+    let urlValida = false;
+    try {
+      const analizada = new URL(url);
+      urlValida = analizada.protocol === 'http:' || analizada.protocol === 'https:';
+    } catch (_) {
+      urlValida = false;
+    }
+
+    if (urlValida) {
+      const enlace = document.createElement('a');
+      enlace.className = 'chat-url';
+      enlace.href = url;
+      enlace.target = '_blank';
+      enlace.rel = 'noopener noreferrer';
+      enlace.textContent = url;
+      enlace.title = 'Abrir sitio web en una pestaña nueva';
+      enlace.style.color = '#8736a8';
+      enlace.style.textDecoration = 'underline';
+      enlace.style.textUnderlineOffset = '3px';
+      enlace.style.fontWeight = '600';
+      enlace.style.overflowWrap = 'anywhere';
+      contenedor.appendChild(enlace);
+    } else {
+      contenedor.appendChild(document.createTextNode(url));
+    }
+
+    if (puntuacionFinal) {
+      contenedor.appendChild(document.createTextNode(puntuacionFinal));
+    }
+
+    cursor = inicio + urlOriginal.length;
+  }
+
+  contenedor.appendChild(document.createTextNode(contenido.slice(cursor)));
+}
+
+function appendChat(texto, role) {
+  const div = document.createElement('div');
+  div.className = 'chat-bubble ' + role;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble-text';
+
+  // Solo las respuestas de Violeta convierten direcciones web en enlaces.
+  // Se crean nodos de texto y elementos <a>; nunca se interpreta HTML recibido.
+  if (role === 'assistant') {
+    insertarTextoConEnlaces(bubble, texto);
+  } else {
+    bubble.textContent = texto;
+  }
+
+  if (role !== 'user') {
+    const av = document.createElement('span');
+    av.className = 'mini-avatar';
+    av.textContent = '✿';
+    div.appendChild(av);
+  }
+
+  div.appendChild(bubble);
+  $('chatMessages').appendChild(div);
+  $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
+}
 function reiniciarChat(){$('chatMessages').innerHTML='';appendChat(t('chat_greeting'),'assistant');$('chatInput').value=''}
 function salidaRapida(){// Nota: navegar no elimina el historial del navegador.
  window.location.replace('https://www.google.com/');}
